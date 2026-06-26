@@ -108,7 +108,7 @@ pub const FREE_INPUT_ADDR: u64 = INPUT_ADDR;
 /// First global RW memory address
 pub const RAM_ADDR: u64 = 0xa0000000;
 /// Size of the global RW memory
-pub const RAM_SIZE: u64 = 0x20000000; // 512M
+pub const RAM_SIZE: u64 = 0x60000000; // 1536M
 /// First system RW memory address
 pub const SYS_ADDR: u64 = RAM_ADDR;
 /// Size of the system RW memory
@@ -136,9 +136,9 @@ pub const ROM_ADDR_MAX: u64 = ROM_ADDR + 0x08000000 - 1; // 128M
 /// First float library ROM instruction address
 pub const FLOAT_LIB_ROM_ADDR: u64 = ROM_ADDR + 0x08000000 - 0x100000; // 1M before ROM_ADDR_MAX = 0x87F00000
 /// First float library RAM address
-pub const FLOAT_LIB_RAM_ADDR: u64 = 0xc0000000 - 0x10000; // 0xbfff0000
+pub const FLOAT_LIB_RAM_ADDR: u64 = (RAM_ADDR + RAM_SIZE) - 0x10000; // end of RAM - 64K
 /// Float library stack pointer address
-pub const FLOAT_LIB_SP: u64 = 0xc0000000 - 16; // 0xbffffff0
+pub const FLOAT_LIB_SP: u64 = (RAM_ADDR + RAM_SIZE) - 16; // end of RAM - 16
 /// Zisk architecture ID
 pub const ARCH_ID_ZISK: u64 = 0xFFFEEEE;
 /// UART memory address; single bytes written here will be copied to the standard output

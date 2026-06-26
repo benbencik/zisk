@@ -17,7 +17,8 @@ pub unsafe extern "C" fn init_sys_alloc() {
 
     unsafe {
         HEAP_POS = &_kernel_heap_bottom as *const u8 as usize;
-        HEAP_TOP = &_kernel_heap_top as *const u8 as usize;
+        // Override heap limit (512MB) to 1536MB (max 32-bit from 0xA000_0000).
+        HEAP_TOP = 0xFFFF_FFFF;
     };
 }
 
